@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-fwupd"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "Firmware update daemon for SigmaOS — device firmware flashing and verification"
+upstream = []
+
+[contract]
+provides = ["fwupd", "sigmaos-fwupd"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "UEFI capsule + LVFS metadata integration"
