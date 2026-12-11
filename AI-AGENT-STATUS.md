@@ -8,17 +8,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-fwupd
 - **Description:** Firmware update daemon for SigmaOS — device firmware flashing and verification
-- **Implementation:** Rust crate — 2 source file(s), ~450 LOC
-- **Language:** rust · **Maturity:** beta
-- **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** initial implementation (2026-12-11)
-- **Working tree:** clean
+- **Implementation:** Rust crate — 2 source file(s), ~869 LOC
+- **Language:** rust · **Maturity:** Implemented
+- **Tests:** no `tests/` dir · **CI workflows:** 0
+- **Last commit:** feat: firmware update daemon — device firmware flashing and verification (2026-12-11)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-fwupd.git
 - **Unpushed commits:** 0
-- **Registry:** declared in COMPONENT.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** fwupd, sigmaos-fwupd
 - **Depends on:** —
