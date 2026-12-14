@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-fwupd
 - **Description:** Firmware update daemon for SigmaOS — device firmware flashing and verification
-- **Implementation:** Rust crate — 2 source file(s), ~869 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~883 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 0
-- **Last commit:** feat: firmware update daemon — device firmware flashing and verification (2026-12-11)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore: mark tools-sigmaos.sh executable per component contract (2026-12-14)
+- **Working tree:** clean
 
 ## Connection status
 
