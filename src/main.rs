@@ -1,6 +1,6 @@
 //! fwupd CLI — firmware update interface for SigmaOS.
 
-use sigmaos_fwupd::{self as so, CliOptions, Fwupd, FirmwareDevice};
+use sigmaos_fwupd::{self as so, CliOptions, FirmwareDevice, Fwupd};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -50,20 +50,32 @@ fn parse_args() -> Result<CliOptions, i32> {
             "--get-updates" => opts.get_updates = true,
             "--verify" => {
                 i += 1;
-                let p = args.get(i).cloned().ok_or_else(|| usage_error("--verify takes a file path"))?;
+                let p = args
+                    .get(i)
+                    .cloned()
+                    .ok_or_else(|| usage_error("--verify takes a file path"))?;
                 opts.verify_only = Some(PathBuf::from(p));
             }
             "--rollback" => {
                 i += 1;
-                let d = args.get(i).cloned().ok_or_else(|| usage_error("--rollback takes a device id"))?;
+                let d = args
+                    .get(i)
+                    .cloned()
+                    .ok_or_else(|| usage_error("--rollback takes a device id"))?;
                 opts.rollback_device = Some(d);
             }
             "--install" => {
                 i += 1;
-                let d = args.get(i).cloned().ok_or_else(|| usage_error("--install takes a device id"))?;
+                let d = args
+                    .get(i)
+                    .cloned()
+                    .ok_or_else(|| usage_error("--install takes a device id"))?;
                 opts.install_device = Some(d);
                 i += 1;
-                let f = args.get(i).cloned().ok_or_else(|| usage_error("--install takes a firmware file"))?;
+                let f = args
+                    .get(i)
+                    .cloned()
+                    .ok_or_else(|| usage_error("--install takes a firmware file"))?;
                 opts.install_firmware = Some(PathBuf::from(f));
             }
             "--no-signature" => opts.require_signature = false,
@@ -85,7 +97,7 @@ fn main() -> ExitCode {
 
     // Build device manager with default in-memory backend.
     let mut manager = so::DeviceManager::new(PathBuf::from("/var/log/sigmaos/fwupd.log"));
-    manager.register_backend(Box::new(so::MemoryFlashBackend::default()));
+    manager.register_backend(Box::new(so::MemoryFlashBackend));
     manager.add_device(FirmwareDevice {
         device_id: "uefi/system".to_string(),
         vendor: "SigmaOS".to_string(),
@@ -122,7 +134,12 @@ fn main() -> ExitCode {
                 if !opts.quiet {
                     println!(
                         "verified: {} {} {} {} size={} format={:?}",
-                        meta.vendor, meta.device, meta.version, meta.component, meta.size, meta.file_format
+                        meta.vendor,
+                        meta.device,
+                        meta.version,
+                        meta.component,
+                        meta.size,
+                        meta.file_format
                     );
                 }
                 return ExitCode::SUCCESS;
@@ -150,7 +167,11 @@ fn main() -> ExitCode {
                 Ok(result) => {
                     println!(
                         "installed on {}: {} → {} success={} rolled_back={}",
-                        result.device_id, result.old_version, result.new_version, result.success, result.rolled_back
+                        result.device_id,
+                        result.old_version,
+                        result.new_version,
+                        result.success,
+                        result.rolled_back
                     );
                     return ExitCode::SUCCESS;
                 }

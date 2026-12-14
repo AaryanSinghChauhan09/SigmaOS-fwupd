@@ -92,9 +92,9 @@ pub struct FirmwareMetadata {
 /// Supported firmware file formats.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FirmwareFormat {
-    Cab,   // Microsoft cabinet
-    Bin,   // raw binary image
-    Efi,   // UEFI capsule
+    Cab, // Microsoft cabinet
+    Bin, // raw binary image
+    Efi, // UEFI capsule
     Unknown,
 }
 
@@ -175,7 +175,10 @@ impl DeviceManager {
 
     /// Find a suitable flash backend for a device.
     fn backend_for(&self, device: &FirmwareDevice) -> Option<&dyn FlashBackend> {
-        self.backends.iter().find(|b| b.can_flash(device)).map(|b| b.as_ref())
+        self.backends
+            .iter()
+            .find(|b| b.can_flash(device))
+            .map(|b| b.as_ref())
     }
 
     /// Log an event to the firmware update log.
@@ -276,11 +279,7 @@ impl Fwupd {
     }
 
     /// Install firmware on a device: parse, verify, flash, rollback on failure.
-    pub fn install(
-        &mut self,
-        device_id: &str,
-        firmware_path: &Path,
-    ) -> FwResult<FlashResult> {
+    pub fn install(&mut self, device_id: &str, firmware_path: &Path) -> FwResult<FlashResult> {
         let device = self
             .manager
             .find_device(device_id)
@@ -302,8 +301,7 @@ impl Fwupd {
             .backend_for(&device)
             .ok_or_else(|| FwError::FlashFailed(format!("no flash backend for {device_id}")))?;
 
-        let firmware_data = fs::read(firmware_path)
-            .map_err(|e| FwError::IoError(e.to_string()))?;
+        let firmware_data = fs::read(firmware_path).map_err(|e| FwError::IoError(e.to_string()))?;
 
         // Atomic flash: attempt flash, rollback on failure.
         let flash_result = backend.flash(&device, &firmware_data);
@@ -318,7 +316,8 @@ impl Fwupd {
                 false
             }
             Err(e) => {
-                self.manager.log("ERROR", &format!("flash failed on {device_id}: {e}"));
+                self.manager
+                    .log("ERROR", &format!("flash failed on {device_id}: {e}"));
                 // Attempt rollback.
                 let rb = self.rollback_device(device_id);
                 match rb {
@@ -329,7 +328,8 @@ impl Fwupd {
                         true
                     }
                     Err(re) => {
-                        self.manager.log("ERROR", &format!("rollback failed on {device_id}: {re}"));
+                        self.manager
+                            .log("ERROR", &format!("rollback failed on {device_id}: {re}"));
                         true // record as attempted
                     }
                 }
@@ -467,7 +467,9 @@ fn parse_bin(data: &[u8], path: &Path) -> FwResult<FirmwareMetadata> {
 /// Parse UEFI capsule (.efi) firmware.
 fn parse_efi(data: &[u8], path: &Path) -> FwResult<FirmwareMetadata> {
     if data.len() < 4 {
-        return Err(FwError::InvalidFirmware("efi capsule too short".to_string()));
+        return Err(FwError::InvalidFirmware(
+            "efi capsule too short".to_string(),
+        ));
     }
     Ok(FirmwareMetadata {
         vendor: "sigmaos".to_string(),
@@ -502,12 +504,6 @@ impl FlashBackend for MemoryFlashBackend {
     }
 }
 
-impl Default for MemoryFlashBackend {
-    fn default() -> Self {
-        Self
-    }
-}
-
 /// CLI options.
 #[derive(Debug, Default, Clone)]
 pub struct CliOptions {
@@ -530,7 +526,7 @@ mod tests {
     fn test_manager() -> DeviceManager {
         let dir = TempDir::new().unwrap();
         let mut m = DeviceManager::new(dir.path().join("fwupd.log"));
-        m.register_backend(Box::new(MemoryFlashBackend::default()));
+        m.register_backend(Box::new(MemoryFlashBackend));
         m.add_device(FirmwareDevice {
             device_id: "dev0".to_string(),
             vendor: "SigmaOS".to_string(),
@@ -601,7 +597,7 @@ mod tests {
     #[test]
     fn install_success_updates_version() {
         // Arrange
-        let mut m = test_manager();
+        let m = test_manager();
         let mut fw = Fwupd::new(m);
 
         let dir = TempDir::new().unwrap();
@@ -665,7 +661,7 @@ mod tests {
     #[test]
     fn rollback_records_history() {
         // Arrange
-        let mut m = test_manager();
+        let m = test_manager();
         let mut fw = Fwupd::new(m);
 
         // Act
@@ -689,9 +685,6 @@ mod tests {
         let result = fw.verify_only(&fw_path);
 
         // Assert
-        assert!(matches!(
-            result,
-            Err(FwError::InvalidFirmware(_))
-        ));
+        assert!(matches!(result, Err(FwError::InvalidFirmware(_))));
     }
 }
