@@ -39,3 +39,7 @@ cargo fmt --check
   log path `/var/log/sigmaos/fwupd.log`.
 - CLI: `--get-devices`, `--get-updates`, `--install <device>`, `--verify`,
   `--rollback <device>`, `--force`, `--quiet`, `--verbose`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-fwupd-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
