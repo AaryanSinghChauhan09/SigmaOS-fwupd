@@ -1,6 +1,6 @@
 ---
 name: sigmaos-fwupd-maintenance
-description: Maintain SigmaOS-fwupd (system): Firmware update daemon for SigmaOS — device firmware flashing and verification
+description: "Maintain SigmaOS-fwupd (system): Firmware update daemon for SigmaOS — device firmware flashing and verification"
 ---
 
 # SigmaOS-fwupd Maintenance & Parity Skill
