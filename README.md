@@ -1,48 +1,55 @@
 # SigmaOS-fwupd
 
-Firmware update daemon for SigmaOS — device firmware flashing and verification.
+Firmware update manager for SigmaOS — device enumeration, firmware
+metadata parsing, checksum/signature gating, staged flash with
+rollback, and update history.
 
-## Overview
+- **Category:** System
+- **Language:** Rust
 
-`SigmaOS-fwupd` is a SigmaOS component repository. It provides a
-`fwupd`-compatible firmware update manager: device enumeration, firmware
-metadata parsing, signature verification, atomic flash, rollback on failure,
-and device capability reporting.
+## Pipeline
 
-It follows the fleet-wide engineering principles: single responsibility,
-fail-fast errors, secure defaults, AAA-tested code, and SigmaOS identity only.
+`FirmwareUpdateEngine::install` runs verify → flash → rollback:
 
-## Build
+1. `parse_firmware` sniffs the format (`detect_format`: `MSCF` →
+   `.cab` Microsoft cabinet, UEFI capsule → `.efi`, else raw `.bin`)
+   and parses metadata (version, checksum SHA-256, device match).
+2. `verify_firmware` refuses unverified firmware when
+   `require_signature` is set (default) — currently this validates
+   that the checksum field is present/non-empty as a **placeholder**
+   for detached-signature verification; real GPG/cms checking is a
+   documented next step.
+3. Flash goes through the composed `FlashBackend` trait
+   (`can_flash`/`flash`); failures trigger rollback to the previous
+   image and a `HistoryEntry` record. Operations log to
+   `/var/log/sigmaos/fwupd.log`.
 
-```sh
-cargo build --release
+`--no-signature` disables the gate (insecure, escape hatch only).
+
+## CLI
+
+```
+fwupd --get-devices                # list firmware devices
+fwupd --get-updates                # check for available updates
+fwupd --install <dev> <file>       # verify + flash firmware file
+fwupd --verify <file>              # verify without flashing
+fwupd --rollback <dev>             # restore previous firmware
+fwupd [--no-signature] [--quiet|--verbose] [--help|--version]
 ```
 
-## Usage
+## Build & Test
 
 ```sh
-# List firmware devices
-fwupd --get-devices
-
-# Check for available firmware updates
-fwupd --get-updates
-
-# Install firmware on a device
-fwupd --install /dev/firmware/device0
-
-# Verify firmware signature without flashing
-fwupd --verify firmware.cab
-
-# Rollback a device to previous firmware
-fwupd --rollback /dev/firmware/device0
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
-## Component Contract
-
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
-- [SigmaOS-secure-boot](https://github.com/AaryanSinghChauhan09/SigmaOS-secure-boot) — Secure Boot integration
+- [SigmaOS-secureboot](https://github.com/AaryanSinghChauhan09/SigmaOS-secureboot) — MOK enrolment + EFI signing
+- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM 2.0 measured boot
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
