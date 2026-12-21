@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-fwupd
 - **Description:** Firmware update daemon for SigmaOS — device firmware flashing and verification
-- **Implementation:** Rust crate — 2 source file(s), ~883 LOC
+- **Implementation:** Rust — 2 source file(s), ~883 LOC + 1 shell script(s), ~9 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): document real pipeline + signature caveat (2026-12-21)
