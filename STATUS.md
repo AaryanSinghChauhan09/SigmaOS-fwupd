@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  fwupd  sigmaos-fwupd
+- Provides:  `fwupd`, `sigmaos-fwupd`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
