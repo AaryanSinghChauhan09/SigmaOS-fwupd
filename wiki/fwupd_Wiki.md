@@ -6,7 +6,7 @@ Firmware update daemon for SigmaOS — device firmware flashing and verification
 
 SigmaOS-fwupd is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `fwupd` `sigmaos-fwupd`
+**Provides:** `fwupd`, `sigmaos-fwupd`
 
 **Depends on:** (none)
 
