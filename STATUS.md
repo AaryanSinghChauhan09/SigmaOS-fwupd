@@ -30,6 +30,15 @@
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **LVFS parity** — Debian trixie ships `fwupd` with LVFS metadata;
+   keep device enumeration, capsule verification, and update reporting
+   compatible with fwupd/LVFS so firmware flows work identically on
+   both tracks.
+2. **Verification** — firmware flashing needs real hardware or a
+   documented QEMU gap; record evidence in `STATUS.md`.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
