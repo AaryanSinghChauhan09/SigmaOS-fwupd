@@ -74,8 +74,9 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: libc6
-Description: Firmware update daemon for SigmaOS.
- Firmware update daemon for SigmaOS.
+Description: Firmware update daemon for SigmaOS
+ Firmware update daemon for SigmaOS — device firmware flashing and
+ verification
 CTL
 
 mkdir -p "$OUT"
