@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-fwupd
 - **Description:** Firmware update daemon for SigmaOS — device firmware flashing and verification
-- **Implementation:** Rust — 2 source file(s), ~883 LOC + 1 shell script(s), ~9 LOC
+- **Implementation:** Rust — 3 source file(s), ~991 LOC + 2 shell script(s), ~137 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
