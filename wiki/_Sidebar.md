@@ -1,6 +1,7 @@
 ## SigmaOS-fwupd
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-fwupd — Development Plan
 - [fwupd_Wiki](fwupd_Wiki.md) — SigmaOS-fwupd Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-fwupd — Regression Matrix
 - [SIGMAOS-FWUPD_Wiki](SIGMAOS-FWUPD_Wiki.md) — SigmaOS-SigmaOS-fwupd Component Wiki
