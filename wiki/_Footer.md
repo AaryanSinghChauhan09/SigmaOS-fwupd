@@ -1,0 +1,1 @@
+**SigmaOS-fwupd** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-fwupd) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-fwupd/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
