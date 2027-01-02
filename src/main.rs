@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! fwupd CLI — firmware update interface for SigmaOS.
 
 use sigmaos_fwupd::{self as so, CliOptions, FirmwareDevice, Fwupd};
